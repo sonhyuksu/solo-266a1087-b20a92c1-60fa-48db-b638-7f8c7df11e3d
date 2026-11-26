@@ -5,8 +5,19 @@ services:
     ports:
       - "8000:8000"
     restart: unless-stopped
+    environment:
+      # Both variable names are honored; kept identical for compatibility.
+      ACCEPTANCE_DB_PATH: /data/acceptance.db
+      APP_DB_PATH: /data/acceptance.db
+      DATABASE_URL: sqlite:////data/acceptance.db
+    volumes:
+      - acceptance-data:/data
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8000/healthz')"]
       interval: 30s
       timeout: 5s
       retries: 3
+      start_period: 5s
+
+volumes:
+  acceptance-data:
